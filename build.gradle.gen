@@ -1,7 +1,7 @@
 plugins {
 	id 'maven-publish'
-	id 'fabric-loom' version '1.17-SNAPSHOT'
-	id 'ploceus' version '1.17-SNAPSHOT'
+	id 'fabric-loom' version '[[LOOM_VERSION]]'
+	id 'ploceus' version '[[PLOCEUS_VERSION]]'
 }
 
 base {
@@ -22,8 +22,9 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-	exceptions ploceus.raven(project.raven_build)
-	signatures ploceus.sparrow(project.sparrow_build)
+	[[FLAG_PLOCEUS_DISABLED_NOTE]]
+	[[FLAG_PLOCEUS_RAVEN_DISABLED]]exceptions ploceus.raven(project.raven_build)
+	[[FLAG_PLOCEUS_SPARROW_DISABLED]]signatures ploceus.sparrow(project.sparrow_build)
 	nests ploceus.nests(project.nests_build)
 	mappings ploceus.featherMappings(project.feather_build)
 

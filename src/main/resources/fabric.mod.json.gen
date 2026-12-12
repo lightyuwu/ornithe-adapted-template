@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "example_mod",
+	"id": "[[MOD_ID]]",
 	"version": "${version}",
-	"name": "Example mod",
+	"name": "[[MOD_NAME]]",
 	"description": "This is an example description! Tell everyone what your mod is about!",
 	"authors": [
 		"Me!"
@@ -16,15 +16,15 @@
 	"environment": "*",
 	"entrypoints": {
 		"init": [
-			"com.example.example_mod.ExampleMod"
+			"[[MOD_PACKAGE]].[[MOD_MAIN]]"
 		]
 	},
 	"mixins": [
-		"example_mod.mixins.json"
+		"[[MOD_ID]].mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.14.21",
-		"minecraft": "1.7.2",
+		"fabricloader": ">=[[LOADER_VERSION]]",
+		"minecraft": "[[MINECRAFT_VERSION]]",
 		"osl-entrypoints": ">=0.4.0"
 	}
 }

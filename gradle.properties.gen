@@ -1,0 +1,19 @@
+# Gradle Properties
+org.gradle.jvmargs = -Xmx1G
+org.gradle.parallel = true
+
+# Mod Properties
+version = 1.0.0
+maven_group = com.example
+archives_base_name = [[MOD_ID]]
+
+# Dependencies - check https://ornithemc.net/develop for the latest versions
+minecraft_version = [[MINECRAFT_VERSION]]
+loader_version = [[LOADER_VERSION]]
+
+feather_build = [[FEATHER_BUILD]]
+raven_build = [[RAVEN_BUILD]]
+sparrow_build = [[SPARROW_BUILD]]
+nests_build = [[NESTS_BUILD]]
+
+osl_version = [[OSL_VERSION]]
