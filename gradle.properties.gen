@@ -11,9 +11,9 @@ archives_base_name = [[MOD_ID]]
 minecraft_version = [[MINECRAFT_VERSION]]
 loader_version = [[LOADER_VERSION]]
 
-feather_build = [[FEATHER_BUILD]]
-raven_build = [[RAVEN_BUILD]]
-sparrow_build = [[SPARROW_BUILD]]
-nests_build = [[NESTS_BUILD]]
+[[FEATHER_BUILD]]
+[[RAVEN_BUILD]]
+[[SPARROW_BUILD]]
+[[NESTS_BUILD]]
 
 osl_version = [[OSL_VERSION]]
