@@ -12,7 +12,7 @@ group = project.maven_group
 
 // Fix for userProperties error
 tasks.named('runClient') {
-	args '--userProperties', '{}''
+	args '--userProperties', '{}'
 }
 
 // Fix for IntelliJ
