@@ -43,10 +43,10 @@ dependencies {
 	modImplementation "org.quiltmc:quilt-loader:${project.loader_version}"
 
 	[[FLAG_DISABLED_NOTE]]
-	mappings ploceus.featherMappings(project.feather_build)
 	[[FLAG_RAVEN_DISABLED]]exceptions ploceus.raven(project.raven_build)
 	[[FLAG_SPARROW_DISABLED]]signatures ploceus.sparrow(project.sparrow_build)
 	[[FLAG_NESTS_DISABLED]]nests ploceus.nests(project.nests_build)
+	mappings ploceus.featherMappings(project.feather_build)
 
 	ploceus.dependOsl(project.osl_version)
 	[[ORNITHE_OSL_CORE_MOD_IMPLEMENTATION]]
