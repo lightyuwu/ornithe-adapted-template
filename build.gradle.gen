@@ -10,6 +10,26 @@ base {
 version = "${project.version}+mc${project.minecraft_version}"
 group = project.maven_group
 
+// Fix for userProperties error
+tasks.named('runClient') {
+	args '--userProperties', '{}''
+}
+
+// Fix for IntelliJ
+loom {
+	runs {
+		client {
+			client()
+			ideConfigGenerated = true
+		}
+
+		server {
+			server()
+			ideConfigGenerated = true
+		}
+	}
+}
+
 repositories {
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
@@ -29,6 +49,7 @@ dependencies {
 	mappings ploceus.featherMappings(project.feather_build)
 
 	ploceus.dependOsl(project.osl_version)
+	[[ORNITHE_OSL_CORE_MOD_IMPLEMENTATION]]
 }
 
 processResources {

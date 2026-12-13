@@ -25,6 +25,6 @@
 	"depends": {
 		"fabricloader": ">=[[LOADER_VERSION]]",
 		"minecraft": "[[MINECRAFT_VERSION]]",
-		"osl-entrypoints": ">=0.4.0"
+		"osl-entrypoints": ">=[[ORNITHE_OSL_CORE_MOD_VERSION]]"
 	}
 }
