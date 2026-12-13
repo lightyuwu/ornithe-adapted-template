@@ -54,7 +54,7 @@ def configure(project) {
 		mappings project.ploceus.featherMappings(project.feather_build)
 
 		project.ploceus.dependOsl(project.osl_version, project.environment)
-		[[ORINTHE_OSL_CORE_MOD_IMPLEMENTATION]]
+		[[ORNITHE_OSL_CORE_MOD_IMPLEMENTATION]]
 	}
 
 	project.sourceSets {
