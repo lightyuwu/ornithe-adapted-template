@@ -1,15 +1,11 @@
 {
 	"required": true,
 	"minVersion": "0.8",
-	"package": "com.example.example_mod.mixin",
+	"package": "[[MOD_PACKAGE]].mixin",
 	"compatibilityLevel": "JAVA_8",
-	"mixins": [
-	],
-	"client": [
-		"MinecraftMixin"
-	],
-	"server": [
-	],
+	"mixins": [ ],
+	"client": [	],
+	"server": [ ],
 	"injectors": {
 		"defaultRequire": 1
 	}

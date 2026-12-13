@@ -1,8 +1,8 @@
 plugins {
 	id 'java'
 	id 'maven-publish'
-	id 'fabric-loom' version '1.17-SNAPSHOT' apply false
-	id 'ploceus' version '1.17-SNAPSHOT' apply false
+	id 'fabric-loom' version '[[LOOM_VERSION]]' apply false
+	id 'ploceus' version '[[PLOCEUS_VERSION]]' apply false
 }
 
 def configure(project) {
@@ -47,12 +47,14 @@ def configure(project) {
 		minecraft "com.mojang:minecraft:${project.rootProject.minecraft_version}"
 		modImplementation "net.fabricmc:fabric-loader:${project.rootProject.loader_version}"
 
-		exceptions project.ploceus.raven(project.raven_build)
-		signatures project.ploceus.sparrow(project.sparrow_build)
-		nests project.ploceus.nests(project.nests_build)
+		[[FLAG_DISABLED_NOTE]]
+		[[FLAG_RAVEN_DISABLED]]exceptions project.ploceus.raven(project.raven_build)
+		[[FLAG_SPARROW_DISABLED]]signatures project.ploceus.sparrow(project.sparrow_build)
+		[[FLAG_NESTS_DISABLED]]nests project.ploceus.nests(project.nests_build)
 		mappings project.ploceus.featherMappings(project.feather_build)
 
 		project.ploceus.dependOsl(project.osl_version, project.environment)
+		[[ORINTHE_OSL_CORE_MOD_IMPLEMENTATION]]
 	}
 
 	project.sourceSets {

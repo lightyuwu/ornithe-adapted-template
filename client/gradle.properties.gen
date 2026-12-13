@@ -1,0 +1,8 @@
+# Mod Properties
+environment = client
+
+# Dependencies
+[[FEATHER_BUILD]]
+[[RAVEN_BUILD]]
+[[SPARROW_BUILD]]
+[[NESTS_BUILD]]
