@@ -18,9 +18,10 @@ def configure(project) {
 	project.maven_group = project.rootProject.maven_group
 
 	project.loom {
+		/* This shouldn't be used in >=1.3
 		if (project.environment == 'client') {
 			clientOnlyMinecraftJar()
-		}
+		} */
 		if (project.environment == 'server') {
 			serverOnlyMinecraftJar()
 		}
