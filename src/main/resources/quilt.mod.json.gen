@@ -1,11 +1,11 @@
 {
 	"schema_version": 1,
 	"quilt_loader": {
-		"group": "com.example",
-		"id": "example_mod",
+		"group": "[[MAVEN_GROUP]]",
+		"id": "[[MOD_ID]]",
 		"version": "${version}",
 		"metadata": {
-			"name": "Example Mod",
+			"name": "[[MOD_NAME]]",
 			"description": "This is an example description! Tell everyone what your mod is about!",
 			"contributors": {
 				"Me!": "Owner"
@@ -18,22 +18,22 @@
 		},
 		"intermediate_mappings": "net.fabricmc:intermediary",
 		"entrypoints": {
-			"init": "com.example.example_mod.ExampleMod"
+			"init": "[[MOD_PACKAGE]].[[MOD_MAIN]]"
 		},
 		"depends": [
 			{
 				"id": "quilt_loader",
-				"versions": ">=0.18.3-"
+				"versions": ">=[[LOADER_VERSION]]-"
 			},
 			{
 				"id": "minecraft",
-				"versions": "1.7.2"
+				"versions": "[[MINECRAFT_VERSION]]"
 			},
 			{
 				"id": "osl-entrypoints",
-				"versions": ">=0.4.0"
+				"versions": ">=[[ORNITHE_OSL_CORE_MOD_VERSION]]"
 			}
 		]
 	},
-	"mixin": "example_mod.mixins.json"
+	"mixin": "[[MOD_ID]].mixins.json"
 }

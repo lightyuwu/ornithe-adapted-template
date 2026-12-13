@@ -1,7 +1,7 @@
 plugins {
 	id 'maven-publish'
-	id 'org.quiltmc.loom' version '1.15-SNAPSHOT'
-	id 'ploceus' version '1.15-SNAPSHOT'
+	id 'org.quiltmc.loom' version '[[LOOM_VERSION]]'
+	id 'ploceus' version '[[PLOCEUS_VERSION]]'
 }
 
 base {
@@ -9,6 +9,26 @@ base {
 }
 version = "${project.version}+mc${project.minecraft_version}"
 group = project.maven_group
+
+// Fix for userProperties error
+tasks.named('runClient') {
+	args '--userProperties' '{}'
+}
+
+// Fix for IntelliJ
+loom {
+	runs {
+		client {
+			client()
+			ideConfigGenerated = true
+		}
+
+		server {
+			server()
+			ideConfigGenerated = true
+		}
+	}
+}
 
 repositories {
 	// Add repositories to retrieve artifacts from in here.
@@ -22,12 +42,14 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	modImplementation "org.quiltmc:quilt-loader:${project.loader_version}"
 
+	[[FLAG_DISABLED_NOTE]]
 	mappings ploceus.featherMappings(project.feather_build)
-	exceptions ploceus.raven(project.raven_build)
-	signatures ploceus.sparrow(project.sparrow_build)
-	nests ploceus.nests(project.nests_build)
+	[[FLAG_RAVEN_DISABLED]]exceptions ploceus.raven(project.raven_build)
+	[[FLAG_SPARROW_DISABLED]]signatures ploceus.sparrow(project.sparrow_build)
+	[[FLAG_NESTS_DISABLED]]nests ploceus.nests(project.nests_build)
 
 	ploceus.dependOsl(project.osl_version)
+	[[ORNITHE_OSL_CORE_MOD_IMPLEMENTATION]]
 }
 
 processResources {
