@@ -23,7 +23,7 @@
 		"depends": [
 			{
 				"id": "quilt_loader",
-				"versions": ">=[[LOADER_VERSION]]-"
+				"versions": ">=[[LOADER_VERSION]]"
 			},
 			{
 				"id": "minecraft",
