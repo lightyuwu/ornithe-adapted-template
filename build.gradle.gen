@@ -1,8 +1,8 @@
 plugins {
 	id 'java'
 	id 'maven-publish'
-	id 'org.quiltmc.loom' version '1.15-SNAPSHOT' apply false
-	id 'ploceus' version '1.15-SNAPSHOT' apply false
+	id 'org.quiltmc.loom' version '[[LOOM_VERSION]]' apply false
+	id 'ploceus' version '[[PLOCEUS_VERSION]]' apply false
 }
 
 def configure(project) {
@@ -18,14 +18,16 @@ def configure(project) {
 	project.maven_group = project.rootProject.maven_group
 
 	project.loom {
+		/* This shouldn't be used in >= 1.3
 		if (project.environment == 'client') {
 			clientOnlyMinecraftJar()
-		}
+		} */
 		if (project.environment == 'server') {
 			serverOnlyMinecraftJar()
 		}
 	}
 
+	/* This is only needed in <1.3
 	project.ploceus {
 		if (project.environment == 'client') {
 			clientOnlyMappings()
@@ -33,7 +35,7 @@ def configure(project) {
 		if (project.environment == 'server') {
 			serverOnlyMappings()
 		}
-	}
+	} */
 
 	project.repositories {
 		// Add repositories to retrieve artifacts from in here.
@@ -47,12 +49,14 @@ def configure(project) {
 		minecraft "com.mojang:minecraft:${project.rootProject.minecraft_version}"
 		modImplementation "org.quiltmc:quilt-loader:${project.rootProject.loader_version}"
 
+		[[FLAG_DISABLED_NOTE]]
+		[[FLAG_RAVEN_DISABLED]]exceptions project.ploceus.raven(project.raven_build)
+		[[FLAG_SPARROW_DISABLED]]signatures project.ploceus.sparrow(project.sparrow_build)
+		[[FLAG_NESTS_DISABLED]]nests project.ploceus.nests(project.nests_build)
 		mappings project.ploceus.featherMappings(project.feather_build)
-		exceptions project.ploceus.raven(project.raven_build)
-		signatures project.ploceus.sparrow(project.sparrow_build)
-		nests project.ploceus.nests(project.nests_build)
 
 		project.ploceus.dependOsl(project.osl_version, project.environment)
+		[[ORNITHE_OSL_CORE_MOD_IMPLEMENTATION]]
 	}
 
 	project.sourceSets {

@@ -1,8 +1,8 @@
 {
 	"schema_version": 1,
 	"quilt_loader": {
-		"group": "com.example",
-		"id": "example_mod",
+		"group": "[[MAVEN_GROUP]]",
+		"id": "[[MOD_ID]]",
 		"version": "${version}",
 		"metadata": {
 			"name": "Example Mod",
@@ -18,24 +18,24 @@
 		},
 		"intermediate_mappings": "net.fabricmc:intermediary",
 		"entrypoints": {
-			"init": "com.example.example_mod.ExampleMod"
+			"init": "[[MOD_PACKAGE]].[[MOD_MAIN]]"
 		},
 		"depends": [
 			{
 				"id": "quilt_loader",
-				"versions": ">=0.18.3-"
+				"versions": ">=[[LOADER_VERSION]]"
 			},
 			{
 				"id": "minecraft",
-				"versions": "1.2.5"
+				"versions": "[[MINECRAFT_VERSION]]"
 			},
 			{
 				"id": "osl-entrypoints",
-				"versions": ">=0.4.0"
+				"versions": ">=[[ORNITHE_OSL_CORE_MOD_VERSION]]"
 			}
 		]
 	},
-	"mixin": "example_mod.mixins.json",
+	"mixin": "[[MOD_ID]].mixins.json",
 	"minecraft": {
 		"environment": "${game_environment}"
 	}
