@@ -26,6 +26,7 @@ def configure(project) {
 		}
 	}
 
+	/* This is only needded in <1.3
 	project.ploceus {
 		if (project.environment == 'client') {
 			clientOnlyMappings()
@@ -33,7 +34,7 @@ def configure(project) {
 		if (project.environment == 'server') {
 			serverOnlyMappings()
 		}
-	}
+	}*/
 
 	project.repositories {
 		// Add repositories to retrieve artifacts from in here.
